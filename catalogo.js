@@ -1,38 +1,56 @@
-//funcao para exibir os livro na padina
+// Funções para listar e pesquisar os livros na página
 
-function exibirlivros(livros) {
-    const lista = document.getElementById("Listalivros");
-    lista.innerHTML="";
+let livrosCadastrados = [];
 
-    livros.foreach(Livros => {
-        const card = document.creatElement("div");
-        card.classNome = livros;
+function criarElemento(tag, texto, classe) {
+    const elemento = document.createElement(tag);
+    elemento.textContent = texto;
+    if (classe) elemento.className = classe;
+    return elemento;
+}
 
-        card.innerHTML = 
-        <h3>${livo.titulo}</h3>
-        <p>${livro.autor}</p>
+function exibirLivros(livros) {
+    const lista = document.getElementById("listalivros");
+    lista.innerHTML = "";
 
-        <span class"${livro.disponivel ?'disponivel': 'indisponivel'}>
-        ${livro.disponivel ? 'disponivel' : 'indisponivel'}
-        </span>
-        ;
+    if (livros.length === 0) {
+        lista.appendChild(criarElemento("p", "Nenhum livro encontrado."));
+        return;
+    }
+
+    livros.forEach(livro => {
+        const situacao = livro.disponivel ? "disponivel" : "indisponivel";
+        const card = criarElemento("div", "", "livros");
+        card.append(
+            criarElemento("h3", livro.titulo),
+            criarElemento("p", livro.autor),
+            criarElemento("p", livro.categoria),
+            criarElemento("span", situacao, situacao)
+        );
         lista.appendChild(card);
     });
-    
 }
 
-function buscarlivros() {
+function buscarLivros() {
+    const pesquisa = document.getElementById("PesquisaLivro").value.toLowerCase();
 
-    const pesquisa = document
-    .getElementById("Pesquisalivro")
-    .valiue.ToLowerCase();
-    const filtrados = livrosCadastrados.filter(livros =>
-        
-    const filtrados = livro.titulo.ToLowerCase().includes(pesquisa) ||
-    const filtrados = livro.autor.ToLowerCase().includes(pesquisa) ||
-    const filtrados = livros.genero.ToLowerCase().includes(pesquisa) 
-    );
-
-    exibirlivros(filtrados);
-    
+    exibirLivros(livrosCadastrados.filter(livro =>
+        livro.titulo.toLowerCase().includes(pesquisa) ||
+        livro.autor.toLowerCase().includes(pesquisa) ||
+        livro.categoria.toLowerCase().includes(pesquisa)
+    ));
 }
+
+async function carregarLivros() {
+    try {
+        const resposta = await fetch("listar_livros.php");
+        if (!resposta.ok) throw new Error("HTTP " + resposta.status);
+        livrosCadastrados = await resposta.json();
+        exibirLivros(livrosCadastrados);
+    } catch (erro) {
+        console.error(erro);
+        document.getElementById("listalivros").textContent = "Não foi possível carregar os livros.";
+    }
+}
+
+carregarLivros();
