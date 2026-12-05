@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="utf-8">
+        <title>BibliotecaSocial</title>
+        <link rel="stylesheet" href="css.style.css">
+    </head>
+    <body>
+        <!Cabecalho!>
+        <header>
+            <div class="logo">
+                <h2>Biblioteca Social</h2>
+                <span>de Guarulhos</span>
+            </div>
+    <nav>
+    <a href="pagina1.html">Início</a>
+    <a href="pagina2.html">Livros</a>
+    <a href="pagina3.html">Empréstimos</a>
+    <a href="pagina4.html">Fila de espera</a>
+</nav>
+        </header>
+
+        <!Condeudo principal!>
+
+        <main class="pagina-fila">
+            <h1>Fila de espera</h1>
+
+            <p class="pagina-fila">
+                O livro que voce procura esta indisponivel? Preencha seus dados e entre na fila de espera!
+            </p>
+
+            <!Formulario de cadastro!>
+
+            <section class="cadastro-fila">
+                <h2>Cadastro Fila</h2>
+
+                <form class="FormularioFila" action="salvar.php" method="post">
+                    <div class="campo">
+                        <label for="nome">Nome Completo</label>
+
+                        <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        placeholder="Digite seu nome completo"
+                        required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="email">E-mail</label>
+
+                        <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Digite seu email"
+                        required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefone">Telefone</label>
+
+                        <input
+                        type="tel"
+                        id="Telefone"
+                        name="Telefone"
+                        placeholder="Digite seu telefone"
+                        required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="LivroEscolhido">Livro desejado</label>
+
+                        <select
+                        id="livroEscolhido"
+                        name="livro"
+                        required>
+
+                        <option value="">Selecione um livro</option>
+                        
+                        <!opcoes temporarias para teste!>
+
+                        <option value="1">Dom casmurro</option>
+                        <option value="2">1984</option>
+                        <option value="3">Pequeno principe</option>
+                        <option value="4">Harry Potter e a pedra filosofal</option>
+                        
+                        </select>
+                    </div>
+
+                    <p class="aviso-fila">
+                        Ao realizar o cadastro, voce estara solicitando sua entrada na fila de espera do livro escolhido
+                    </p>
+
+                    <button type="submit">Entrada na fila de espera</button>
+                </form>
+            </section>
+        </main>
+        <!Rodape!>
+         <footer>
+             <p> Biblioteca Nacional de Guarulhos</p>
+            <p>Leitura, cultura e conhecimento para todos</p>
+           </footer>
+    </body>
+</html>

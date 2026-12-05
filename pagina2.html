@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <title>Bibliotecasocial</title>
+        <meta charset="utf-8">
+        <title>bibliotecasocial</title>
+        <link rel="stylesheet" href="css.style.css">
+    </head>
+    <body>
+
+        <!Cabecalho!>
+        <header>
+            <div class="logo">
+                <h2>Biblioteca Social</h2>
+                <span>de Guarulhos</span>
+            </div>
+
+            <nav>
+                <a href="index.html">Inicio</a>
+                <a href="livros.html">Livros</a>
+                <a href="emprestimos.html">Emprestimos</a>
+                <a href="fila.html">Fila de espera</a>
+            </nav>
+        </header>
+        <!Catalogo!>
+        <main class="catalogo">
+            <h1>Nosso acervo</h1>
+            <p class="catalogo">
+                Encontre seu proximo livro favorito! Confira os titulos disponiveis em nossa biblioteca
+            </p>
+            <!Barra de pesquisa!>
+            <div class="pesquisa">
+                <input
+                type="text"
+                id="PesquisaLivro"
+                placeholder="buscar por titulo, autor ou genero">
+
+                <button
+                type="button"
+                onclick="BuscarLivros()"></button>
+            </div>
+
+            <br>
+
+            <!Lista de livros!>
+           
+                <!Lista de livros!>
+                <section class="Lista-livros" id="listalivros"></section>
+    
+           
+
+            <!rodape!>
+        <footer>
+            <p> Biblioteca Nacional de Guarulhos</p>
+            <p>Leitura, cultura e conhecimento para todos</p>
+        </footer>
+
+
+    </body>
+</html>

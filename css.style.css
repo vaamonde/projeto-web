@@ -1,0 +1,417 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: arial, sans-serif;
+
+}
+body {
+    background-color: lavender;
+    color: #173b63;
+}
+/* CABECALHO */
+header{
+    background-color:  #0b3766;
+    color:white;
+    padding: 20px 5%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo h2{
+font-size: 24px;
+}
+
+.logo span{
+    color:#f58220;
+}
+nav{
+    display: flex;
+    gap: 25px;
+}
+a{
+    color:white;
+    text-decoration: none;
+    font-weight: bolder;
+}
+nav a {
+    color:#f58220;
+}
+/* BANNER */
+
+.banner{
+    background: linear-gradient(90deg, #0b3766, #28618f);
+    color:white;
+    min-height:350px;
+    padding:40px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap:30px;
+}
+
+.texto-banner{
+    max-width: 550px;
+    width: 35%;
+}
+
+.banner h1{
+    font-size: 30px;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.banner p{
+    font-size: 16px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/*IMAGEM*/
+
+
+.imagem-banner{
+    width: 62%;
+    height: auto;
+}
+
+.imagem-banner img{
+width: 100%;
+height: auto;
+display: block;
+box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+border-radius: 10px;
+}
+
+
+
+/* BOTAO */
+
+.botao{
+  background-color: #f58220;
+  color:white;
+  padding:12px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  display: inline-block;  
+}
+
+.botao{
+    background-color:  #d96b10;
+}
+
+
+/* APRESENTACAO */
+
+.sobre{
+    text-align: center;
+    padding: 45px 10%;
+}
+
+.sobre h2{
+    margin-bottom: 15px;
+    font-size: 28px;
+}
+
+.sobre p{
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+
+/* DESTAQUES */
+
+.destaques {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 30px 5%;
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: white;
+    border-radius: 10px;
+    padding:25px;
+    width: 280px;
+    text-align: center;
+    border: 1px solid #d9e1eb;
+}
+
+.card {
+    margin-bottom: 20px;
+}
+
+.card p {
+    margin-bottom: 20px;
+}
+
+.card a{
+    color:#f58220;
+    font-weight: bolder;
+    text-decoration: none;
+}
+
+/* RODAPE */
+
+footer {
+background-color: #0b3766;
+color: white;
+text-align: center;
+padding:20px;
+line-height: 1.8;
+}
+
+/*======Lista de livros=========*/
+
+.lista-livros{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap:25px;
+    margin-top: 30px;
+}
+
+/*cartao de cada livros*/
+
+.livros{
+    background-color: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/*Capa dos livros*/
+
+.capa-livros{
+    width: 100%;
+    height: 230px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px;
+}
+
+/*Situacao de livros*/
+
+.disponivel{
+    color:green;
+}
+.indisponivel{
+    color:red;
+}
+
+
+/* PAGINA DE EMPRESTIMO*/
+
+.pagina-emprestimo {
+    padding: 40px;
+    text-align: center;
+}
+
+.pagina-emprestimo h1 {
+    color: #123b63;
+    margin-bottom: 15px;
+}
+
+.descricao-emprestimo {
+    color: #123b63;
+    margin-bottom: 35px;
+}
+
+
+
+/* ETAPAS DO EMPRESTIMO*/
+
+.etapas-emprestimo {
+    display: grid;
+
+    /* Dois quadrados por linha */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 25px;
+    width: 100%;
+    max-width: 1030px;
+    margin: 30px auto;
+}
+
+/* Quadrados das etapas */
+
+.etapa {
+    background-color: white;
+    padding: 25px;
+    border-radius: 25px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.10);
+
+    text-align: left;
+
+    min-height: 130px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Titulos das etapas */
+
+.etapa h2 {
+    color: #285943;
+    margin-bottom: 15px;
+}
+
+/* Textos das etapas */
+
+.etapa p {
+    color: #123b63;
+    line-height: 1.5;
+}
+
+
+/* INFORMACOES IMPORTANTES */
+
+.regras-emprestimo {
+    width: 100%;
+    max-width: 1030px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.regras-emprestimo h2 {
+    color: #123b63;
+    margin-bottom: 25px;
+}
+
+
+/* ORGANIZACAO DOS QUADRADOS*/
+
+.lista-regras {
+    display: grid;
+
+    /* Dois quadrados por linha */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+
+/* QUADRADOS DAS INFORMACOES */
+
+.regra {
+    background-color: white;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.10);
+
+    text-align: left;
+
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.regra h3 {
+    color: #285943;
+    margin-bottom: 12px;
+}
+
+.regra p {
+    color: #123b63;
+    line-height: 1.5;
+}
+
+
+/*===Fila de espera====*/
+
+.pagina-fila{
+    padding: 20px 40px;
+    text-align: center;
+}
+
+.pagina-fila h1{
+    color:#123b63;
+    margin-bottom: 15px;
+}
+
+.descricao-fila{
+    color:#123b63;
+    padding-bottom: 35px;
+    line-height: 1.5;
+}
+
+/*Qaudro de cadastro*/
+
+.cadastro-fila{
+    background-color: white;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 35px;
+    border-radius: 20px;
+    border:1px solid #e5e5e5;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.10);
+    text-align: left;
+}
+
+.cadastro-fila h2{
+color:#285943;
+text-align: center;
+margin-bottom: 30px;
+}
+
+/*campo de formulario*/
+
+.campo{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.campo label{
+    color:#123b63;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.campo input,
+.campo select{
+    width: 100%;
+    padding: 12px;
+    border:1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+    background-color: white;
+}
+
+.campo input:focus,
+.campo select:focus{
+    outline: none;
+    border-color: #285943;
+}
+
+/*Aviso do formulario*/
+
+.aviso-fila{
+    color:#123b63;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-top: 20px 0;
+}
+
+/*Botao de cadastro*/
+
+.cadastro-fila button{
+    width: 100%;
+    padding: 14px;
+    background-color: #285943;
+    color:white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor:pointer;
+}
+
+.cadatro-fila button:hover{
+    background-color: #1d4232;
+}
+
