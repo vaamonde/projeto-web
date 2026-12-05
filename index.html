@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carregando...</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="conteudo" title="Conteúdo principal"></iframe>
+
+  <script>
+    const frame = document.getElementById('conteudo');
+
+    // Usa o título da página carregada na aba do navegador
+    frame.addEventListener('load', function () {
+      try {
+        if (frame.contentDocument.title) {
+          document.title = frame.contentDocument.title;
+        }
+      } catch (e) {
+        // Ao abrir direto do disco (file://), o navegador pode bloquear o acesso
+      }
+    });
+
+    // Repassa parâmetros (?a=1) e âncoras (#secao) para a pagina1.html
+    frame.src = 'pagina1.html' + window.location.search + window.location.hash;
+  </script>
+
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=pagina1.html">
+  </noscript>
+</body>
+</html>
